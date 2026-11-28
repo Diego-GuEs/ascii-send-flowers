@@ -29,7 +29,7 @@ form.addEventListener("submit", (event) => {
   }
 
   error.hidden = true;
-  const url = `${location.origin}/bouquet.html?${encodeBouquet(data)}`;
+  const url = `${location.origin}/flores.html?${encodeBouquet(data)}`;
   link.textContent = url;
   link.href = url;
   result.hidden = false;
