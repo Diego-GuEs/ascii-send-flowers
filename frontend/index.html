@@ -6,6 +6,30 @@
   <title>Envía un ramo</title>
 </head>
 <body>
-  <script type="module" src="/src/main.js"></script>
+  <main>
+    <h1>Envía un ramo 🌸</h1>
+
+    <form id="form" novalidate>
+      <label for="to">¿Para quién?</label>
+      <input id="to" name="to" autocomplete="off">
+      <p id="error" hidden>Escribe su nombre primero.</p>
+
+      <label for="from">De <small>(opcional)</small></label>
+      <input id="from" name="from" autocomplete="off">
+
+      <label for="note">Nota <small>(opcional)</small></label>
+      <textarea id="note" name="note" rows="3"></textarea>
+      <small id="count"></small>
+
+      <button type="submit">Crear link</button>
+    </form>
+
+    <section id="result" hidden>
+      <p>¡Listo! Comparte este link:</p>
+      <a id="link" target="_blank" rel="noopener"></a>
+    </section>
+  </main>
+
+  <script type="module" src="/src/pages/create.js"></script>
 </body>
 </html>
