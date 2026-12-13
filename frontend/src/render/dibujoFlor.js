@@ -4,15 +4,16 @@ const STEM = { start: 0, duration: 1.2 };
 const BLOOM = { start: 1.1, duration: 1.5 };
 const PETALS = 6;
 
-export function drawFlower(ctx, { x, y, height, size, color }, time) {
+export function drawFlower(ctx, { x, y, baseX = x, height, size, color }, time) {
   // 1) el tallo crece
   const grow = easeInOutCubic(progress(time, STEM.start, STEM.duration));
   if (grow === 0) return;
   const topY = y - height * grow;
+  const tipX = lerp(baseX, x, grow); // la punta viaja de la base hacia su lugar final
 
   ctx.beginPath();
-  ctx.moveTo(x, y);
-  ctx.quadraticCurveTo(x + height * 0.15, lerp(y, topY, 0.5), x, topY);
+  ctx.moveTo(baseX, y);
+  ctx.quadraticCurveTo(lerp(baseX, x, 0.3), lerp(y, topY, 0.5), tipX, topY);
   ctx.strokeStyle = "#2c7428";
   ctx.lineWidth = 6;
   ctx.lineCap = "round";
@@ -25,11 +26,11 @@ export function drawFlower(ctx, { x, y, height, size, color }, time) {
 
   for (let i = 0; i < PETALS; i++) {
     const angle = (i / PETALS) * Math.PI * 2 - Math.PI / 2;
-    drawPetal(ctx, x, topY, angle, length, length * 0.35, color);
+    drawPetal(ctx, tipX, topY, angle, length, length * 0.35, color);
   }
 
   ctx.beginPath();
-  ctx.arc(x, topY, size * 0.12 * open, 0, Math.PI * 2);
+  ctx.arc(tipX, topY, size * 0.12 * open, 0, Math.PI * 2);
   ctx.fillStyle = "#f6c838";
   ctx.fill();
 }
