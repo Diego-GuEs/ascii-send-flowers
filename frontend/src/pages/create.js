@@ -1,3 +1,4 @@
+import "../styles/create.css";
 import { encodeBouquet, LIMITS } from "../core/link-codec.js";
 
 const form = document.getElementById("form");
@@ -6,6 +7,7 @@ const count = document.getElementById("count");
 const error = document.getElementById("error");
 const result = document.getElementById("result");
 const link = document.getElementById("link");
+const copy = document.getElementById("copy");
 
 // los límites vienen del módulo: si cambian allá, cambian aquí
 for (const [field, max] of Object.entries(LIMITS)) {
@@ -18,6 +20,12 @@ const updateCount = () => {
 note.addEventListener("input", updateCount);
 updateCount();
 
+form.elements.to.addEventListener("input", () => {
+  error.hidden = true;
+});
+
+let copyTimer;
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   const data = Object.fromEntries(new FormData(form));
@@ -29,8 +37,24 @@ form.addEventListener("submit", (event) => {
   }
 
   error.hidden = true;
-  const url = `${location.origin}/flores.html?${encodeBouquet(data)}`;
+  const url = new URL(`flores.html?${encodeBouquet(data)}`, location.href).href;
   link.textContent = url;
   link.href = url;
+  clearTimeout(copyTimer);
+  copy.textContent = "Copiar";
   result.hidden = false;
+});
+
+copy.addEventListener("click", async () => {
+  if (!link.href) return;
+  clearTimeout(copyTimer);
+  try {
+    await navigator.clipboard.writeText(link.href);
+    copy.textContent = "¡Copiado!";
+  } catch {
+    copy.textContent = "Error al copiar";
+  }
+  copyTimer = setTimeout(() => {
+    copy.textContent = "Copiar";
+  }, 2000);
 });

@@ -8,13 +8,14 @@
 <body>
   <main>
     <h1>Envía un ramo 🌷</h1>
+    <p class="subtitle">Un ramo en arte ASCII hecho a medida.</p>
 
     <form id="form" novalidate>
       <label for="to">Para</label>
       <input id="to" name="to" autocomplete="off">
       <p id="error" hidden>Escribe su nombre primero.</p>
 
-      <label for="from">De <small></small></label>
+      <label for="from">De</label>
       <input id="from" name="from" autocomplete="off">
 
       <label for="note">Nota <small>(opcional)</small></label>
@@ -26,7 +27,10 @@
 
     <section id="result" hidden>
       <p>¡Listo! Comparte este link:</p>
-      <a id="link" target="_blank" rel="noopener"></a>
+      <div class="result-box">
+        <a id="link" target="_blank" rel="noopener"></a>
+        <button id="copy" type="button">Copiar</button>
+      </div>
     </section>
   </main>
 
