@@ -1,4 +1,5 @@
 import { charFor, luminance } from "../core/ascii.js";
+import { clamp } from "../core/easing.js";
 
 export function createAsciiRenderer(scene) {
   // canvas "fantasma": nunca se agregan a la página
@@ -10,11 +11,12 @@ export function createAsciiRenderer(scene) {
   return function render(time, drawScene) {
     const { ctx, width, height } = scene;
 
-    // tamaño de celda: más ancha en pantallas grandes para no dibujar miles de letras
-    const cellW = Math.max(7, Math.round(width / 110));
-    const cellH = Math.round(cellW * 1.8); // las letras son más altas que anchas
+    // tamaño de celda: considera ancho y alto para mantener detalle en ventanas bajas
+    const cellW = clamp(Math.round(Math.min(width / 130, height / 75)), 5, 10);
+    const cellH = Math.round(cellW * 1.65); // las letras son más altas que anchas
     const cols = Math.floor(width / cellW);
     const rows = Math.floor(height / cellH);
+    if (cols === 0 || rows === 0) return;
 
     if (source.width !== width || source.height !== height) {
       source.width = width;
@@ -41,7 +43,7 @@ export function createAsciiRenderer(scene) {
 
     // 3) pintar un carácter por celda, con el color de la flor
     ctx.clearRect(0, 0, width, height);
-    ctx.font = `${cellW / 0.6}px monospace`; // una monospace mide ~0.6 de su tamaño de fuente
+    ctx.font = `${Math.round(cellW / 0.6)}px monospace`; // una monospace mide ~0.6 de su tamaño de fuente
     ctx.textBaseline = "top";
     const offsetX = (width - cols * cellW) / 2; // centrar la cuadrícula
 

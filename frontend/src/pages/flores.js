@@ -30,6 +30,7 @@ $("gate").addEventListener(
   "click",
   () => {
     $("gate").classList.add("gate-hide");
+    document.querySelector("main").classList.add("main-show");
     ambient.start();
     $("mute").hidden = false;
     startLoop((time) => render(time, drawRamo));

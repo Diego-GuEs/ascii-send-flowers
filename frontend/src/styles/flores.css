@@ -1,3 +1,7 @@
+[hidden] {
+  display: none !important;
+}
+
 html, body {
   margin: 0;
   height: 100%;
@@ -15,9 +19,35 @@ html, body {
 }
 main {
   position: relative;      /* encima del canvas */
+  z-index: 2;
   text-align: center;
-  padding-top: 6vh;
+  padding: 4vh 1.25rem 0;
   pointer-events: none;
+  text-shadow: 0 2px 12px #07060a, 0 0 24px #07060a;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.9s ease 0.2s, transform 0.9s ease 0.2s;
+}
+main.main-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+main h1 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+  font-weight: normal;
+}
+#note {
+  margin: 0 auto 0.25rem;
+  max-width: 32rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: rgba(239, 231, 218, 0.9);
+}
+#from {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(239, 231, 218, 0.7);
 }
 
 #gate {
