@@ -2,6 +2,7 @@ import "../styles/flores.css";
 import { decodeBouquet } from "../core/link-codec.js";
 import { setupCanvas, startLoop } from "../render/canvas.js";
 import { drawRamo } from "../render/ramo.js";
+import { createAsciiRenderer } from "../render/ascii.js";
 
 const { to, from, note } = decodeBouquet(location.search);
 const $ = (id) => document.getElementById(id);
@@ -19,8 +20,5 @@ if (from) {
 }
 const scene = setupCanvas($("scene"));
 
-startLoop((time) => {
-  const { ctx, width, height } = scene;
-  ctx.clearRect(0, 0, width, height);
-  drawRamo(ctx, width, height, time);
-});
+const render = createAsciiRenderer(scene);
+startLoop((time) => render(time, drawRamo));
