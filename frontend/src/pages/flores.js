@@ -21,7 +21,7 @@ if (from) {
   $("from").hidden = false;
 }
 
-const scene = setupCanvas($("scene"));
+const scene = setupCanvas($("scene"));q
 const render = createAsciiRenderer(scene);
 const ambient = createAmbient();
 
