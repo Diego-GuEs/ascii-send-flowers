@@ -31,6 +31,11 @@ export function createAsciiRenderer(scene) {
     drawScene(sctx, width, height, time);
 
     // 2) encogerlo: cada píxel resultante = una celda de texto
+    // "high" promedia de verdad al encoger; con "low" el navegador solo toma una
+    // muestra por celda y las líneas delgadas (los tallos) desaparecen.
+    // Va aquí (cada cuadro) porque cambiar small.width reinicia el estado del contexto.
+    mctx.imageSmoothingEnabled = true;
+    mctx.imageSmoothingQuality = "high";
     mctx.drawImage(source, 0, 0, cols, rows);
     const { data } = mctx.getImageData(0, 0, cols, rows);
 
