@@ -16,7 +16,7 @@ public sealed class BouquetTests
     [Fact]
     public void CleanText_TruncatesWithoutSplittingEmojiSurrogatePair()
     {
-        var input = new string('a', 39) + "🌸";
+        var input = new string('a', 39) + "🌷";
 
         var cleaned = Bouquet.CleanText(input, Bouquet.MaxToLength);
 

@@ -27,7 +27,7 @@ public sealed class BouquetEndpointsTests : IClassFixture<BouquetEndpointsTests.
         {
             to = "  Ana ",
             from = "Diego",
-            note = "Feliz día 🌸"
+            note = "Feliz día 🌷"
         });
 
         Assert.Equal(HttpStatusCode.Created, createResponse.StatusCode);
@@ -45,7 +45,7 @@ public sealed class BouquetEndpointsTests : IClassFixture<BouquetEndpointsTests.
         var loaded = await getResponse.Content.ReadFromJsonAsync<JsonElement>();
         Assert.Equal("Ana", loaded.GetProperty("to").GetString());
         Assert.Equal("Diego", loaded.GetProperty("from").GetString());
-        Assert.Equal("Feliz día 🌸", loaded.GetProperty("note").GetString());
+        Assert.Equal("Feliz día 🌷", loaded.GetProperty("note").GetString());
     }
 
     [Fact]
@@ -80,7 +80,7 @@ public sealed class BouquetEndpointsTests : IClassFixture<BouquetEndpointsTests.
 
         var html = await previewResponse.Content.ReadAsStringAsync();
         Assert.Contains("og:title", html);
-        Assert.Contains(WebUtility.HtmlEncode("Un ramo para ti 🌸"), html);
+        Assert.Contains(WebUtility.HtmlEncode("Un ramo para ti 🌷"), html);
         Assert.Contains(WebUtility.HtmlEncode("Alguien te envió un ramo en arte ASCII. Toca para abrirlo."), html);
         Assert.DoesNotContain("Sofía", html);
         Assert.DoesNotContain(WebUtility.HtmlEncode("Sofía"), html);

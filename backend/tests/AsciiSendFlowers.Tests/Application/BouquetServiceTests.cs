@@ -15,12 +15,12 @@ public sealed class BouquetServiceTests
         var generator = new SequenceCodeGenerator("k9x2m7");
         var service = new BouquetService(repo, generator);
 
-        var created = await service.CreateAsync(new CreateBouquetRequest(" Ana ", " Diego ", " ¡Hola! 🌸 "));
+        var created = await service.CreateAsync(new CreateBouquetRequest(" Ana ", " Diego ", " ¡Hola! 🌷 "));
 
         Assert.Equal("k9x2m7", created.Code);
         Assert.Equal("Ana", created.To);
         Assert.Equal("Diego", created.From);
-        Assert.Equal("¡Hola! 🌸", created.Note);
+        Assert.Equal("¡Hola! 🌷", created.Note);
 
         var loaded = await service.GetByCodeAsync("K9X2M7");
         Assert.NotNull(loaded);
@@ -69,7 +69,7 @@ public sealed class BouquetServiceTests
         var bouquet = new BouquetResponse("abc234", "Ana", "Diego", "Nota secreta", DateTimeOffset.UtcNow);
         var meta = BouquetService.BuildPreviewMeta(bouquet);
 
-        Assert.Equal("Un ramo para ti 🌸", meta.Title);
+        Assert.Equal("Un ramo para ti 🌷", meta.Title);
         Assert.Equal("Alguien te envió un ramo en arte ASCII. Toca para abrirlo.", meta.Description);
         Assert.DoesNotContain("Ana", meta.Title);
         Assert.DoesNotContain("Diego", meta.Description);

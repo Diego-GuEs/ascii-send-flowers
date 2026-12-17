@@ -8,7 +8,7 @@ Envía un ramo de flores animadas en **arte ASCII** con música ambiental genera
 
 - **Ramo animado en arte ASCII:** renderizado en tiempo real sobre Canvas 2D con tallos curvos en abanico, hojas y pétalos sombreados convertidos a caracteres (` .:-=+*#%@`) mediante luminancia perceptual y corrección gamma.
 - **Audio ambiental sintetizado:** progresión de acordes generada con la Web Audio API (sin archivos `.mp3` externos) que inicia al tocar la pantalla de entrada.
-- **Links cortos y vista previa sorpresa en WhatsApp:** el backend genera códigos cortos (`/r/{code}`) con etiquetas Open Graph genéricas (*"Un ramo para ti 🌸"*) e imagen PNG generada en servidor para mantener la dedicatoria en secreto hasta abrir el enlace.
+- **Links cortos y vista previa sorpresa en WhatsApp:** el backend genera códigos cortos (`/r/{code}`) con etiquetas Open Graph genéricas (*"Un ramo para ti 🌷"*) e imagen PNG generada en servidor para mantener la dedicatoria en secreto hasta abrir el enlace.
 - **Respaldo autónomo:** si el backend no está disponible, el formulario codifica la dedicatoria en parámetros de URL (`flores.html?t=...&f=...&n=...`).
 
 ## Arquitectura
