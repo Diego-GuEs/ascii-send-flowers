@@ -40,3 +40,28 @@ jobs:
 
       - name: Verificar entradas multipágina compiladas
         run: test -f dist/index.html && test -f dist/flores.html
+
+  backend:
+    name: Backend (.NET 8 Tests y Build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restaurar dependencias NuGet
+        run: dotnet restore
+
+      - name: Compilar en Release
+        run: dotnet build --no-restore --configuration Release
+
+      - name: Ejecutar pruebas unitarias
+        run: dotnet test --no-build --configuration Release --verbosity normal
