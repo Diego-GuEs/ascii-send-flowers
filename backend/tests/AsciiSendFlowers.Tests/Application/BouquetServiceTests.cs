@@ -64,20 +64,16 @@ public sealed class BouquetServiceTests
     }
 
     [Fact]
-    public void BuildPreviewMeta_FormatsTitleAndDescriptionForWhatsApp()
+    public void BuildPreviewMeta_DoesNotExposeFormFieldsInWhatsAppPreview()
     {
-        var withNoteAndFrom = new BouquetResponse("abc234", "Ana", "Diego", "Feliz día", DateTimeOffset.UtcNow);
-        var meta1 = BouquetService.BuildPreviewMeta(withNoteAndFrom);
-        Assert.Equal("Un ramo para Ana 🌸", meta1.Title);
-        Assert.Equal("Feliz día — Diego", meta1.Description);
+        var bouquet = new BouquetResponse("abc234", "Ana", "Diego", "Nota secreta", DateTimeOffset.UtcNow);
+        var meta = BouquetService.BuildPreviewMeta(bouquet);
 
-        var onlyFrom = new BouquetResponse("abc234", "Ana", "Diego", "", DateTimeOffset.UtcNow);
-        var meta2 = BouquetService.BuildPreviewMeta(onlyFrom);
-        Assert.Equal("Enviado por Diego. Toca para abrir tu ramo ASCII.", meta2.Description);
-
-        var onlyTo = new BouquetResponse("abc234", "Ana", "", "", DateTimeOffset.UtcNow);
-        var meta3 = BouquetService.BuildPreviewMeta(onlyTo);
-        Assert.Equal("Alguien te envió un ramo en arte ASCII. Toca para abrirlo.", meta3.Description);
+        Assert.Equal("Un ramo para ti 🌸", meta.Title);
+        Assert.Equal("Alguien te envió un ramo en arte ASCII. Toca para abrirlo.", meta.Description);
+        Assert.DoesNotContain("Ana", meta.Title);
+        Assert.DoesNotContain("Diego", meta.Description);
+        Assert.DoesNotContain("Nota secreta", meta.Description);
     }
 
     [Fact]

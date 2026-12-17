@@ -68,7 +68,7 @@ public sealed class BouquetEndpointsTests : IClassFixture<BouquetEndpointsTests.
         {
             to = "Sofía",
             from = "Luis",
-            note = "Para ti"
+            note = "Mensaje secreto"
         });
         createResponse.EnsureSuccessStatusCode();
         var created = await createResponse.Content.ReadFromJsonAsync<JsonElement>();
@@ -80,8 +80,12 @@ public sealed class BouquetEndpointsTests : IClassFixture<BouquetEndpointsTests.
 
         var html = await previewResponse.Content.ReadAsStringAsync();
         Assert.Contains("og:title", html);
-        Assert.Contains(WebUtility.HtmlEncode("Un ramo para Sofía"), html);
-        Assert.Contains(WebUtility.HtmlEncode("Para ti — Luis"), html);
+        Assert.Contains(WebUtility.HtmlEncode("Un ramo para ti 🌸"), html);
+        Assert.Contains(WebUtility.HtmlEncode("Alguien te envió un ramo en arte ASCII. Toca para abrirlo."), html);
+        Assert.DoesNotContain("Sofía", html);
+        Assert.DoesNotContain(WebUtility.HtmlEncode("Sofía"), html);
+        Assert.DoesNotContain("Luis", html);
+        Assert.DoesNotContain("Mensaje secreto", html);
         Assert.Contains($"/api/bouquets/{code}/preview.png", html);
         Assert.Contains($"/flores.html?c={code}", html);
     }

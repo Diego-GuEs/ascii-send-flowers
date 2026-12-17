@@ -41,16 +41,9 @@ public sealed class BouquetService(
     {
         ArgumentNullException.ThrowIfNull(bouquet);
 
-        var title = $"Un ramo para {bouquet.To} 🌸";
-        var description = (string.IsNullOrEmpty(bouquet.Note), string.IsNullOrEmpty(bouquet.From)) switch
-        {
-            (false, false) => $"{bouquet.Note} — {bouquet.From}",
-            (false, true) => bouquet.Note,
-            (true, false) => $"Enviado por {bouquet.From}. Toca para abrir tu ramo ASCII.",
-            (true, true) => "Alguien te envió un ramo en arte ASCII. Toca para abrirlo.",
-        };
-
-        return new BouquetPreviewMeta(title, description);
+        return new BouquetPreviewMeta(
+            "Un ramo para ti 🌸",
+            "Alguien te envió un ramo en arte ASCII. Toca para abrirlo.");
     }
 
     private static BouquetResponse Map(Bouquet bouquet) =>
