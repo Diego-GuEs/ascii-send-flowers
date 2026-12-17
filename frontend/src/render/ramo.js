@@ -2,7 +2,7 @@ import { drawFlower } from "./dibujoFlor.js";
 
 // posiciones y tamaños relativos (0..1): el ramo se adapta a cualquier pantalla
 export const RAMO = [
-  { x: 0.50, height: 0.52, size: 0.16, color: "#e8344a", delay: 0 },
+  { x: 0.50, height: 0.52, size: 0.16, color: "#b2e834", delay: 0 },
   { x: 0.27, height: 0.42, size: 0.14, color: "#f2e4a2", delay: 0.25 },
   { x: 0.73, height: 0.43, size: 0.14, color: "#d43cbc", delay: 0.4 },
   { x: 0.37, height: 0.29, size: 0.125, color: "#dcc0a0", delay: 0.6 },
