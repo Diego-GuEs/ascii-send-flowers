@@ -164,6 +164,12 @@ app.MapGet("/r/{code}", async (
     return Results.Content(html, "text/html; charset=utf-8");
 });
 
+if (app.Environment.IsDevelopment())
+{
+    app.MapGet("/flores.html", (HttpRequest req) =>
+        Results.Redirect($"http://localhost:5173/flores.html{req.QueryString}"));
+}
+
 app.Run();
 
 static string GetPublicBaseUrl(HttpRequest request) =>
