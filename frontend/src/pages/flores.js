@@ -1,27 +1,49 @@
 import "../styles/flores.css";
 import { decodeBouquet } from "../core/link-codec.js";
+import { fetchBouquetByCode } from "../core/api-client.js";
 import { setupCanvas, startLoop } from "../render/canvas.js";
 import { drawRamo } from "../render/ramo.js";
 import { createAsciiRenderer } from "../render/ascii.js";
 import { createAmbient } from "../audio/ambient.js";
 
-const { to, from, note } = decodeBouquet(location.search);
 const $ = (id) => document.getElementById(id);
 
-$("to").textContent = `Para ${to || "ti"}`;
-$("gate-to").textContent = `Para ${to || "ti"}`;
-document.title = to ? `Para ${to}` : "Para ti";
+function renderDedication({ to, from, note }) {
+  $("to").textContent = `Para ${to || "ti"}`;
+  $("gate-to").textContent = `Para ${to || "ti"}`;
+  document.title = to ? `Para ${to}` : "Para ti";
 
-if (note) {
-  $("note").textContent = note;
-  $("note").hidden = false;
-}
-if (from) {
-  $("from").textContent = `— ${from}`;
-  $("from").hidden = false;
+  if (note) {
+    $("note").textContent = note;
+    $("note").hidden = false;
+  } else {
+    $("note").hidden = true;
+  }
+
+  if (from) {
+    $("from").textContent = `— ${from}`;
+    $("from").hidden = false;
+  } else {
+    $("from").hidden = true;
+  }
 }
 
-const scene = setupCanvas($("scene"));q
+const params = new URLSearchParams(location.search);
+const code = params.get("c");
+
+renderDedication(decodeBouquet(location.search));
+
+if (code) {
+  fetchBouquetByCode(code, { apiBase: import.meta.env.VITE_API_URL ?? "" })
+    .then((bouquet) => {
+      if (bouquet) renderDedication(bouquet);
+    })
+    .catch(() => {
+      // Si falla la red, mantiene los datos de respaldo si existían
+    });
+}
+
+const scene = setupCanvas($("scene"));
 const render = createAsciiRenderer(scene);
 const ambient = createAmbient();
 

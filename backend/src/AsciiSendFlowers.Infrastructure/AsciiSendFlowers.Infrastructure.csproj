@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.11" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AsciiSendFlowers.Domain\AsciiSendFlowers.Domain.csproj" />
+    <ProjectReference Include="..\AsciiSendFlowers.Application\AsciiSendFlowers.Application.csproj" />
+  </ItemGroup>
+</Project>

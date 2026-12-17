@@ -1,5 +1,6 @@
 import "../styles/create.css";
 import { encodeBouquet, LIMITS } from "../core/link-codec.js";
+import { createShortBouquet } from "../core/api-client.js";
 
 const form = document.getElementById("form");
 const note = document.getElementById("note");
@@ -8,6 +9,7 @@ const error = document.getElementById("error");
 const result = document.getElementById("result");
 const link = document.getElementById("link");
 const copy = document.getElementById("copy");
+const submitButton = form.querySelector('button[type="submit"]');
 
 // los límites vienen del módulo: si cambian allá, cambian aquí
 for (const [field, max] of Object.entries(LIMITS)) {
@@ -26,7 +28,7 @@ form.elements.to.addEventListener("input", () => {
 
 let copyTimer;
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const data = Object.fromEntries(new FormData(form));
 
@@ -37,7 +39,21 @@ form.addEventListener("submit", (event) => {
   }
 
   error.hidden = true;
-  const url = new URL(`flores.html?${encodeBouquet(data)}`, location.href).href;
+  submitButton.disabled = true;
+
+  let url;
+  try {
+    const created = await createShortBouquet(data, {
+      apiBase: import.meta.env.VITE_API_URL ?? "",
+    });
+    url = created.shortUrl;
+  } catch {
+    // Respaldo sin backend: los datos viajan en la URL
+    url = new URL(`flores.html?${encodeBouquet(data)}`, location.href).href;
+  } finally {
+    submitButton.disabled = false;
+  }
+
   link.textContent = url;
   link.href = url;
   clearTimeout(copyTimer);

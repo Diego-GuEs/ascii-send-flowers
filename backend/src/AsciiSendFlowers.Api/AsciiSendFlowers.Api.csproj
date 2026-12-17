@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\AsciiSendFlowers.Application\AsciiSendFlowers.Application.csproj" />
+    <ProjectReference Include="..\AsciiSendFlowers.Infrastructure\AsciiSendFlowers.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>
