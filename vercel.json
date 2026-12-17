@@ -3,5 +3,15 @@
   "framework": null,
   "installCommand": "npm --prefix frontend install",
   "buildCommand": "npm --prefix frontend run build",
-  "outputDirectory": "frontend/dist"
+  "outputDirectory": "frontend/dist",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://ascii-send-flowers.onrender.com/api/:path*"
+    },
+    {
+      "source": "/r/:path*",
+      "destination": "https://ascii-send-flowers.onrender.com/r/:path*"
+    }
+  ]
 }
