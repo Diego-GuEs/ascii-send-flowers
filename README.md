@@ -47,3 +47,10 @@ npm run test:run
 # Pruebas unitarias y de integración del backend (.NET 8 + xUnit)
 npm run test:api
 ```
+## Créditos
+
+Este proyecto está inspirado en [send-a-bouquet](https://github.com/Devansh-Singhal/send-a-bouquet)
+de [Devansh Singhal](https://github.com/Devansh-Singhal) (licencia MIT).
+Es una reimplementación desde cero, hecha con fines de aprendizaje, con otra arquitectura:
+canvas 2D, audio sintetizado con Web Audio API y un backend propio en .NET.
+```
